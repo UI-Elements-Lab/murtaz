@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заказы - СТО АвтоМастер</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-car-mechanic"></i>
+                <h1>СТО АвтоМастер - Заказы</h1>
+            </div>
+            
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Поиск заказов...">
+                <button id="searchBtn"><i class="fas fa-search"></i></button>
+            </div>
+            
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html"><i class="fas fa-home"></i> Главная</a></li>
+                    <li><a href="orders.html" class="active"><i class="fas fa-clipboard-list"></i> Заказы</a></li>
+                    <li><a href="clients.html"><i class="fas fa-users"></i> Клиенты</a></li>
+                    <li><a href="statistics.html"><i class="fas fa-chart-bar"></i> Статистика</a></li>
+                    <li>
+                        <a href="cart.html" class="cart-link">
+                            <i class="fas fa-shopping-cart"></i>
+                            Корзина
+                            <span class="cart-count">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="page-header">
+            <h2>Управление заказами</h2>
+            <button class="btn btn-primary" onclick="openNewOrderModal()">
+                <i class="fas fa-plus"></i> Создать заказ
+            </button>
+        </div>
+
+        <div class="filters">
+            <select id="statusFilter">
+                <option value="">Все статусы</option>
+                <option value="new">Новый</option>
+                <option value="in_progress">В работе</option>
+                <option value="waiting">Ожидает запчасти</option>
+                <option value="completed">Завершен</option>
+                <option value="cancelled">Отменен</option>
+            </select>
+            
+            <input type="date" id="dateFrom">
+            <input type="date" id="dateTo">
+            
+            <button class="btn btn-secondary" onclick="applyFilters()">
+                <i class="fas fa-filter"></i> Применить фильтры
+            </button>
+            <button class="btn" onclick="resetFilters()">
+                <i class="fas fa-redo"></i> Сбросить
+            </button>
+        </div>
+
+        <div class="orders-table-container">
+            <table class="orders-table">
+                <thead>
+                    <tr>
+                        <th>№ Заказа</th>
+                        <th>Дата</th>
+                        <th>Клиент</th>
+                        <th>Автомобиль</th>
+                        <th>Услуги</th>
+                        <th>Статус</th>
+                        <th>Сумма</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody id="ordersTableBody">
+                    <!-- Заказы будут загружаться через JS -->
+                </tbody>
+            </table>
+        </div>
+
+        <div class="pagination">
+            <button class="btn" id="prevPage"><i class="fas fa-chevron-left"></i></button>
+            <span id="pageInfo">Страница 1 из 5</span>
+            <button class="btn" id="nextPage"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </main>
+
+    <!-- Модальное окно нового заказа -->
+    <div id="newOrderModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeNewOrderModal()">&times;</span>
+            <h3>Создание нового заказа</h3>
+            <form id="newOrderForm">
+                <div class="form-group">
+                    <label for="clientSelect">Клиент:</label>
+                    <select id="clientSelect" required>
+                        <option value="">Выберите клиента</option>
+                        <!-- Клиенты будут загружены через JS -->
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="carModel">Модель автомобиля:</label>
+                    <input type="text" id="carModel" required placeholder="Например: Toyota Camry 2018">
+                </div>
+                
+                <div class="form-group">
+                    <label for="carVin">VIN номер:</label>
+                    <input type="text" id="carVin" placeholder="VIN номер">
+                </div>
+                
+                <div class="form-group">
+                    <label>Выберите услуги:</label>
+                    <div id="servicesChecklist">
+                        <!-- Услуги будут загружены через JS -->
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="orderNotes">Примечания:</label>
+                    <textarea id="orderNotes" rows="3"></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Создать заказ</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>© 2024 СТО АвтоМастер. Система учета заказов</p>
+        </div>
+    </footer>
+
+    <script src="js/navigation.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+        let currentPage = 1;
+        const ordersPerPage = 10;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadOrders();
+            loadClientsForSelect();
+            loadServices();
+            updateCartCount();
+            
+            document.getElementById('newOrderForm').addEventListener('submit', createNewOrder);
+            document.getElementById('prevPage').addEventListener('click', prevPage);
+            document.getElementById('nextPage').addEventListener('click', nextPage);
+        });
+
+        function loadOrders() {
+            // В реальном приложении здесь будет AJAX запрос к серверу
+            const orders = [
+                {
+                    id: 'ORD-2024-001',
+                    date: '2024-01-15',
+                    client: 'Иванов Алексей Петрович',
+                    car: 'Toyota Camry 2018',
+                    services: ['Замена масла', 'Диагностика'],
+                    status: 'completed',
+                    amount: '8,500 ₽'
+                },
+                // ... другие заказы
+            ];
+
+            displayOrders(orders);
+        }
+
+        function displayOrders(orders) {
+            const tbody = document.getElementById('ordersTableBody');
+            // Отображение заказов в таблице
+        }
+
+        function openNewOrderModal() {
+            document.getElementById('newOrderModal').style.display = 'block';
+        }
+
+        function closeNewOrderModal() {
+            document.getElementById('newOrderModal').style.display = 'none';
+        }
+
+        function createNewOrder(e) {
+            e.preventDefault();
+            // Логика создания нового заказа
+            closeNewOrderModal();
+        }
+
+        function prevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                loadOrders();
+            }
+        }
+
+        function nextPage() {
+            currentPage++;
+            loadOrders();
+        }
+    </script>
+</body>
+</html>

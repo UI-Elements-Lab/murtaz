@@ -1,0 +1,51 @@
+{
+  "orders": [
+    {
+      "id": "ORD-2024-001",
+      "clientId": "CL-001",
+      "clientName": "Иванов Алексей Петрович",
+      "car": {
+        "brand": "Toyota",
+        "model": "Camry",
+        "year": 2018,
+        "vin": "JTDKBRFU9J1234567"
+      },
+      "services": [
+        {
+          "id": 1,
+          "name": "Замена масла двигателя",
+          "price": 3000,
+          "quantity": 1
+        },
+        {
+          "id": 3,
+          "name": "Компьютерная диагностика",
+          "price": 2000,
+          "quantity": 1
+        }
+      ],
+      "status": "completed",
+      "createdDate": "2024-01-15",
+      "completedDate": "2024-01-15",
+      "totalAmount": 5000,
+      "notes": "Клиент просил использовать синтетическое масло"
+    }
+  ],
+  "clients": [
+    {
+      "id": "CL-001",
+      "name": "Иванов Алексей Петрович",
+      "phone": "+7 (912) 345-67-89",
+      "email": "ivanov@example.com",
+      "cars": [
+        {
+          "brand": "Toyota",
+          "model": "Camry",
+          "year": 2018
+        }
+      ],
+      "totalOrders": 3,
+      "totalSpent": 45000
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина - СТО АвтоМастер</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-car-mechanic"></i>
+                <h1>СТО АвтоМастер - Корзина</h1>
+            </div>
+            
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Поиск услуг...">
+                <button id="searchBtn"><i class="fas fa-search"></i></button>
+            </div>
+            
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html"><i class="fas fa-home"></i> Главная</a></li>
+                    <li><a href="orders.html"><i class="fas fa-clipboard-list"></i> Заказы</a></li>
+                    <li><a href="clients.html"><i class="fas fa-users"></i> Клиенты</a></li>
+                    <li><a href="statistics.html"><i class="fas fa-chart-bar"></i> Статистика</a></li>
+                    <li>
+                        <a href="cart.html" class="active cart-link">
+                            <i class="fas fa-shopping-cart"></i>
+                            Корзина
+                            <span class="cart-count">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h2>Корзина услуг</h2>
+        
+        <div class="cart-container">
+            <div class="cart-items" id="cartItems">
+                <!-- Элементы корзины будут загружены через cart.js -->
+            </div>
+            
+            <div class="cart-summary">
+                <h3>Итого</h3>
+                <div class="summary-details">
+                    <div class="summary-row">
+                        <span>Подытог:</span>
+                        <span id="subtotal">0 ₽</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Скидка:</span>
+                        <span id="discount">0 ₽</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Всего к оплате:</span>
+                        <span id="total">0 ₽</span>
+                    </div>
+                </div>
+                
+                <button class="btn btn-success btn-large" onclick="checkout()">
+                    <i class="fas fa-check-circle"></i> Оформить заказ
+                </button>
+                
+                <button class="btn btn-secondary" onclick="clearCart()">
+                    <i class="fas fa-trash"></i> Очистить корзину
+                </button>
+            </div>
+        </div>
+        
+        <div class="available-services">
+            <h3>Доступные услуги</h3>
+            <div class="services-grid" id="servicesGrid">
+                <!-- Услуги будут загружены через cart.js -->
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2024 СТО АвтоМастер. Система учета заказов</p>
+        </div>
+    </footer>
+
+    <script src="js/navigation.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+            loadCartItems();
+            loadAvailableServices();
+        });
+    </script>
+</body>
+</html>

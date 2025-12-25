@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>СТО АвтоМастер - Учет заказов</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-car-mechanic"></i>
+                <h1>СТО АвтоМастер</h1>
+            </div>
+            
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Поиск заказов, клиентов...">
+                <button id="searchBtn"><i class="fas fa-search"></i></button>
+            </div>
+            
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="active"><i class="fas fa-home"></i> Главная</a></li>
+                    <li><a href="orders.html"><i class="fas fa-clipboard-list"></i> Заказы</a></li>
+                    <li><a href="clients.html"><i class="fas fa-users"></i> Клиенты</a></li>
+                    <li><a href="statistics.html"><i class="fas fa-chart-bar"></i> Статистика</a></li>
+                    <li>
+                        <a href="cart.html" class="cart-link">
+                            <i class="fas fa-shopping-cart"></i>
+                            Корзина
+                            <span class="cart-count">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h2>Система учета заказов автосервиса</h2>
+            <p>Управляйте заказами, клиентами и статистикой в одном месте</p>
+        </section>
+
+        <section class="dashboard">
+            <div class="stats-cards">
+                <div class="card">
+                    <h3><i class="fas fa-clipboard-check"></i> Активные заказы</h3>
+                    <p id="activeOrders">12</p>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-user-check"></i> Клиенты</h3>
+                    <p id="totalClients">48</p>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-coins"></i> Выручка (мес.)</h3>
+                    <p id="monthRevenue">245,000 ₽</p>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-tools"></i> Услуги</h3>
+                    <p id="totalServices">24</p>
+                </div>
+            </div>
+
+            <div class="quick-actions">
+                <h3>Быстрые действия</h3>
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="location.href='orders.html?action=new'">
+                        <i class="fas fa-plus"></i> Новый заказ
+                    </button>
+                    <button class="btn btn-secondary" onclick="location.href='clients.html'">
+                        <i class="fas fa-user-plus"></i> Добавить клиента
+                    </button>
+                    <button class="btn btn-success" id="quickSearchBtn">
+                        <i class="fas fa-search"></i> Быстрый поиск
+                    </button>
+                </div>
+            </div>
+
+            <div class="recent-orders">
+                <h3>Последние заказы</h3>
+                <div id="recentOrdersList">
+                    <!-- Будут загружаться через JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2024 СТО АвтоМастер. Система учета заказов</p>
+            <p>Телефон: +7 (495) 123-45-67 | Email: info@avtomaster.ru</p>
+        </div>
+    </footer>
+
+    <script src="js/navigation.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+        // Инициализация главной страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            // Загрузка последних заказов
+            loadRecentOrders();
+            
+            // Обновление счетчика корзины
+            updateCartCount();
+        });
+
+        function loadRecentOrders() {
+            const orders = [
+                {id: 'ORD-001', client: 'Иванов А.П.', car: 'Toyota Camry', service: 'Замена масла', status: 'В работе', price: '5,000 ₽'},
+                {id: 'ORD-002', client: 'Петрова М.С.', car: 'Honda Civic', service: 'Диагностика', status: 'Завершен', price: '3,500 ₽'},
+                {id: 'ORD-003', client: 'Сидоров В.И.', car: 'BMW X5', service: 'Ремонт тормозов', status: 'Ожидает', price: '15,000 ₽'},
+                {id: 'ORD-004', client: 'Козлов Д.А.', car: 'Lada Vesta', service: 'Шиномонтаж', status: 'В работе', price: '4,000 ₽'}
+            ];
+
+            const container = document.getElementById('recentOrdersList');
+            container.innerHTML = orders.map(order => `
+                <div class="order-item">
+                    <div class="order-info">
+                        <span class="order-id">${order.id}</span>
+                        <span class="order-client">${order.client}</span>
+                        <span class="order-car">${order.car}</span>
+                        <span class="order-service">${order.service}</span>
+                        <span class="order-status status-${order.status.toLowerCase()}">${order.status}</span>
+                        <span class="order-price">${order.price}</span>
+                    </div>
+                    <button class="btn-small" onclick="viewOrder('${order.id}')">Подробнее</button>
+                </div>
+            `).join('');
+        }
+
+        function viewOrder(orderId) {
+            alert(`Просмотр заказа ${orderId}`);
+            // В реальном приложении здесь будет переход на детальную страницу заказа
+        }
+    </script>
+</body>
+</html>
